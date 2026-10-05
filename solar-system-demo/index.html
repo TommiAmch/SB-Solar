@@ -93,6 +93,11 @@
         .flow-node--home { grid-column: 3; grid-row: 2; }
         .flow-node--inverter { grid-column: 2; grid-row: 1 / -1; }
         .node-icon { display: grid; width: 92px; height: 92px; place-items: center; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.08); box-shadow: 0 12px 34px rgba(0,0,0,.17); color: white; font-size: 2.3rem; }
+        .node-icon--grid svg { display: block; width: 36px; height: 36px; fill: currentColor; }
+        .node-icon--home svg { display: block; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .node-icon--battery svg { display: block; width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .battery-charge-bar { fill: currentColor; stroke: none; opacity: .22; }
+        .battery-charge-bar.is-filled { opacity: 1; }
         .flow-node--inverter .node-icon { width: 112px; height: 112px; border: 3px solid var(--teal); background: white; color: var(--ink); font-size: 2.7rem; }
         .flow-node--inverter .node-icon img { width: 88px; height: 88px; object-fit: contain; }
         .node-value { margin: 14px 0 0; color: #f0c775; font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
@@ -157,6 +162,9 @@
             .flow-node--home { grid-column: 2; grid-row: 3; }
             .flow-lines { display: none; }
             .node-icon { width: 72px; height: 72px; font-size: 1.8rem; }
+            .node-icon--grid svg { width: 30px; height: 30px; }
+            .node-icon--home svg { width: 30px; height: 30px; }
+            .node-icon--battery svg { width: 32px; height: 32px; }
             .flow-node--inverter .node-icon { width: 92px; height: 92px; font-size: 2.2rem; }
             .flow-node--inverter .node-icon img { width: 72px; height: 72px; }
             .demo-controls { grid-template-columns: auto 1fr; }
@@ -259,7 +267,9 @@
                         <p class="node-label">Solar</p>
                     </article>
                     <article class="flow-node flow-node--grid">
-                        <div class="node-icon" aria-hidden="true">⌁</div>
+                        <div class="node-icon node-icon--grid" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"></path></svg>
+                        </div>
                         <strong id="grid-value" class="node-value">0.00 kW</strong>
                         <p class="node-label">Grid</p>
                         <span id="grid-status" class="status-pill">On grid</span>
@@ -270,13 +280,26 @@
                         <span id="system-status" class="status-pill">Standby</span>
                     </article>
                     <article class="flow-node flow-node--battery">
-                        <div class="node-icon" aria-hidden="true">▰</div>
-                        <strong id="battery-value" class="node-value">SOC 50%</strong>
+                        <div class="node-icon node-icon--battery" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <rect x="2" y="6" width="18" height="12" rx="2"></rect>
+                                <path d="M22 10v4"></path>
+                                <rect class="battery-charge-bar" x="5" y="9" width="2.5" height="6" rx=".4"></rect>
+                                <rect class="battery-charge-bar" x="9.75" y="9" width="2.5" height="6" rx=".4"></rect>
+                                <rect class="battery-charge-bar" x="14.5" y="9" width="2.5" height="6" rx=".4"></rect>
+                            </svg>
+                        </div>
+                        <strong id="battery-value" class="node-value">Battery level 50%</strong>
                         <p class="node-label">Battery</p>
                         <span id="battery-status" class="status-pill">Idle</span>
                     </article>
                     <article class="flow-node flow-node--home">
-                        <div class="node-icon" aria-hidden="true">⌂</div>
+                        <div class="node-icon node-icon--home" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m2 10 10-8 10 8M5 8v13h14V8M12 21v-7h4v7"></path>
+                                <rect x="7.5" y="10.5" width="3" height="3" rx=".3"></rect>
+                            </svg>
+                        </div>
                         <strong id="home-value" class="node-value">0.00 kW</strong>
                         <p class="node-label">Home load</p>
                     </article>
@@ -331,7 +354,7 @@
         </section>
         <p class="note" data-demo-disclaimer>Illustrative demo based on historical data only. It is not an installation quote or a guarantee of future performance or savings.</p>
     </main>
-    <script src="../demo-language.js?v=20260929-2"></script>
+    <script src="../demo-language.js?v=20261005-1"></script>
     <script>
         const minutesPerStep = 10;
         const minSoc = 10;
@@ -482,7 +505,9 @@
             document.getElementById("time-label").textContent = formatTime(minute);
             document.getElementById("solar-value").textContent = `${(data.solarW / 1000).toFixed(2)} kW`;
             document.getElementById("home-value").textContent = `${(data.loadW / 1000).toFixed(2)} kW`;
-            document.getElementById("battery-value").textContent = demoConfig.battery === 0 ? demoLocale("noBattery", "No battery") : `SOC ${data.soc}%`;
+            document.getElementById("battery-value").textContent = demoConfig.battery === 0 ? demoLocale("noBattery", "No battery") : demoLocale("batteryLevel", `Battery level ${data.soc}%`, data.soc);
+            const batteryBars = demoConfig.battery === 0 ? 0 : Math.ceil(Math.max(0, Math.min(100, data.soc)) / 100 * 3);
+            document.querySelectorAll(".battery-charge-bar").forEach((bar, index) => bar.classList.toggle("is-filled", index < batteryBars));
             const gridImporting = data.gridW < 0;
             document.getElementById("grid-value").textContent = `${(Math.abs(data.gridW) / 1000).toFixed(2)} kW`;
             document.getElementById("grid-status").textContent = gridImporting ? demoLocale("gridBuying", "Buying power") : demoLocale("gridNone", "No purchase");

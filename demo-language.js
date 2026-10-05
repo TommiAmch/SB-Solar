@@ -73,6 +73,7 @@
         ac: (count) => count === 0 ? "ไม่มีแอร์" : `${count} เครื่อง`,
         noBattery: "ไม่มีแบตเตอรี่",
         battery: (size) => `${size} kWh แบตเตอรี่`,
+        batteryLevel: (level) => `ระดับแบตเตอรี่ ${level}%`,
         systemSummary: (panels, battery) => `${panels} × 640 W แผง · ${battery}`,
         season: (season) => ({ sunny: "ฤดูแดดจัด", mixed: "ท้องฟ้าแปรปรวน", rainy: "ฤดูฝน" }[season] || season),
         sunHours: (hours) => `${hours.toFixed(1)} ชั่วโมงแสงแดด/วัน`,
