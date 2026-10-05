@@ -120,9 +120,7 @@
     };
 
     const requested = new URLSearchParams(window.location.search).get("lang");
-    let saved = "en";
-    try { saved = window.localStorage.getItem("sbs-language") || "en"; } catch (_) { /* Ignore blocked storage. */ }
-    const language = requested === "th" || (!requested && saved === "th") ? "th" : "en";
+    const language = requested === "th" ? "th" : "en";
     const isThai = () => language === "th";
 
     const translatePage = () => {
@@ -159,17 +157,15 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         translatePage();
-        document.querySelectorAll("[data-language]").forEach((button) => {
-            button.setAttribute("aria-pressed", String(button.dataset.language === language));
-            button.addEventListener("click", () => {
-                const nextLanguage = button.dataset.language;
-                if (nextLanguage === language) return;
-                try { window.localStorage.setItem("sbs-language", nextLanguage); } catch (_) { /* URL remains usable. */ }
-                const url = new URL(window.location.href);
-                if (nextLanguage === "th") url.searchParams.set("lang", "th");
-                else url.searchParams.delete("lang");
-                window.location.href = url.toString();
-            });
+        document.querySelectorAll("[data-language]").forEach((link) => {
+            const nextLanguage = link.dataset.language;
+            if (nextLanguage === language) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", nextLanguage);
+            link.href = url.toString();
+
         });
     });
 })();

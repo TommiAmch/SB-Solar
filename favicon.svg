@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>SBS Solar</title>
-  <rect width="64" height="64" rx="12" fill="#b7832b"/>
-  <path fill="#1d271f" d="M5 33 29 13l15 11v17L29 30 5 45Zm34-18 20 13v17L39 33Zm13-7h7v15l-7-5Z"/>
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
+  <circle cx="45" cy="18" r="9" fill="#f5a800"/>
+  <path d="M8 36 29 18l13 11 5-4 10 8" fill="none" stroke="#06345d" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="m39 27 13 3 6 11-14-2Z" fill="#0898a8"/>
+  <path d="M15 47h34" fill="none" stroke="#f5a800" stroke-width="4"/>
 </svg>

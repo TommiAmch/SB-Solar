@@ -82,12 +82,15 @@
     <link rel="stylesheet" href="style.css">
     <style>
         :root {
-            --solar-ink: #1f2d2a;
-            --solar-forest: #315a4d;
-            --solar-sand: #eee8dc;
-            --solar-cream: #faf8f3;
-            --solar-sun: #dba54a;
-            --solar-muted: #64706b;
+            --solar-ink: #07345b;
+            --solar-forest: #078c9d;
+            --solar-teal: #079bac;
+            --solar-teal-dark: #057584;
+            --solar-sand: #eaf5f7;
+            --solar-cream: #f8fbfc;
+            --solar-sun: #f3aa16;
+            --solar-muted: #536b78;
+            --solar-border: #d3e5e9;
         }
 
         .investment-page {
@@ -99,13 +102,14 @@
         .investment-page header {
             position: relative;
             box-sizing: border-box;
-            min-height: 148px;
-            padding: 18px 5vw 58px;
+            min-height: 184px;
+            padding: 14px 5vw 58px;
             flex-direction: row;
             justify-content: space-between;
             align-items: center;
-            background: rgba(250, 248, 243, 0.97);
+            background: rgba(248, 251, 252, 0.97);
             border: 0;
+            border-bottom: 1px solid var(--solar-border);
             color: var(--solar-ink);
         }
 
@@ -125,7 +129,11 @@
         }
 
         .investment-page .header-icon {
-            width: 110px;
+            display: block;
+            width: 112px;
+            height: 112px;
+            max-height: 112px;
+            object-fit: contain;
             opacity: 1;
             margin: 0;
         }
@@ -138,11 +146,14 @@
             gap: 4px;
             align-items: center;
             padding: 4px;
-            border: 1px solid #d7d6ce;
+            border: 1px solid var(--solar-border);
             background: var(--solar-cream);
         }
 
         .language-switcher__button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             min-height: 28px;
             padding: 0 8px;
             border: 0;
@@ -153,10 +164,12 @@
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.06em;
+            text-decoration: none;
         }
 
-        .language-switcher__button[aria-pressed="true"] {
-            background: var(--solar-sun);
+        .language-switcher__button[aria-current="page"] {
+            background: var(--solar-teal);
+            color: white;
         }
 
         html[lang="th"] .investment-page {
@@ -192,7 +205,7 @@
         .investment-page .header-menu ul {
             margin: 0;
             padding: 0;
-            gap: 8px;
+            gap: 4px;
         }
 
         .investment-page .header-menu li {
@@ -204,17 +217,27 @@
             align-items: center;
             justify-content: center;
             min-height: 38px;
-            padding: 0 14px;
-            background: var(--solar-sun);
-            color: #1d271f;
+            padding: 0 15px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--solar-ink);
             font-size: 0.7rem;
             text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
         .investment-page .header-menu ul li a:hover,
         .investment-page .header-menu ul li a:focus-visible {
-            background: #c68d30;
-            color: #1d271f;
+            border-color: #b9dce1;
+            background: var(--solar-sand);
+            color: var(--solar-ink);
+        }
+
+        .investment-page .header-menu ul li a.active {
+            border-color: var(--solar-ink);
+            background: var(--solar-ink);
+            color: white;
         }
 
         .investment-page nav ul {
@@ -225,7 +248,7 @@
         }
 
         .investment-page nav ul li {
-            margin: 0 12px;
+            margin: 0 2px;
         }
 
         .investment-page nav ul li a {
@@ -234,11 +257,6 @@
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-        }
-
-        .investment-page nav ul li a:hover,
-        .investment-page nav ul li a.active {
-            color: var(--solar-forest);
         }
 
         .top-contact {
@@ -314,8 +332,9 @@
             justify-content: center;
             min-height: 38px;
             padding: 0 16px;
-            background: var(--solar-sun);
-            color: #1d271f;
+            border-radius: 999px;
+            background: var(--solar-teal);
+            color: white;
             font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -325,7 +344,7 @@
         }
 
         .top-contact__button:hover {
-            background: #c68d30;
+            background: var(--solar-teal-dark);
             transform: translateY(-1px);
         }
 
@@ -341,7 +360,7 @@
             position: absolute;
             inset: 0;
             content: "";
-            background: linear-gradient(90deg, rgba(15, 27, 23, 0.83) 0%, rgba(15, 27, 23, 0.5) 45%, rgba(15, 27, 23, 0.08) 100%);
+            background: linear-gradient(90deg, rgba(4, 31, 55, 0.88) 0%, rgba(4, 31, 55, 0.55) 45%, rgba(4, 31, 55, 0.1) 100%);
         }
 
         .solar-hero__image {
@@ -405,9 +424,10 @@
             justify-content: center;
             min-height: 48px;
             padding: 0 24px;
-            border: 1px solid var(--solar-sun);
-            background: var(--solar-sun);
-            color: #1d271f;
+            border: 1px solid var(--solar-teal);
+            border-radius: 999px;
+            background: var(--solar-teal);
+            color: white;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -454,7 +474,7 @@
             display: inline-block;
             margin: 26px 0 0;
             padding: 9px 12px;
-            border-left: 3px solid var(--solar-sun);
+            border-left: 3px solid var(--solar-teal);
             background: var(--solar-sand);
             color: var(--solar-ink);
             font-size: 0.82rem;
@@ -472,8 +492,8 @@
             gap: 1px;
             grid-column: 1 / -1;
             margin-top: clamp(56px, 8vw, 96px);
-            background: #d7d6ce;
-            border: 1px solid #d7d6ce;
+            background: var(--solar-border);
+            border: 1px solid var(--solar-border);
         }
 
         .benefit-card {
@@ -510,7 +530,7 @@
             max-width: 1180px;
             margin: 0 auto;
             padding: clamp(66px, 10vw, 124px) 5vw;
-            border-top: 1px solid #d7d6ce;
+            border-top: 1px solid var(--solar-border);
         }
 
         .solar-estimator__intro h2 {
@@ -950,8 +970,9 @@
             justify-content: center;
             margin-top: 24px;
             padding: 0 19px;
-            background: var(--solar-sun);
-            color: #1d271f;
+            border-radius: 999px;
+            background: var(--solar-teal);
+            color: white;
             font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -962,7 +983,7 @@
 
         .solar-estimator__button:hover,
         .solar-estimator__button:focus-visible {
-            background: #c68d30;
+            background: var(--solar-teal-dark);
             transform: translateY(-2px);
         }
 
@@ -1140,7 +1161,7 @@
             gap: 7px;
             align-items: center;
             padding: 7px 11px;
-            border: 1px solid #d7d6ce;
+            border: 1px solid var(--solar-border);
             background: var(--solar-cream);
             font-size: 0.82rem;
             font-weight: 600;
@@ -1158,7 +1179,7 @@
             align-items: center;
             margin-top: 10px;
             padding-top: clamp(54px, 8vw, 96px);
-            border-top: 1px solid #d7d6ce;
+            border-top: 1px solid var(--solar-border);
         }
 
         .engineer-interview__copy p:not(.eyebrow) {
@@ -1236,7 +1257,7 @@
             margin: 0;
             padding: clamp(58px, 9vw, 100px) max(5vw, calc((100vw - 1080px) / 2));
             border: 0;
-            background: var(--solar-forest);
+            background: var(--solar-ink);
             color: white;
             text-align: left;
         }
@@ -1292,25 +1313,25 @@
 
         @media (max-width: 760px) {
             .investment-page header {
-                min-height: 82px;
-                padding: 18px 5vw;
+                min-height: 140px;
+                padding: 12px 5vw;
             }
 
-            .investment-page header h1 {
-                top: 23px;
-                left: 5vw;
-                width: auto;
-                font-size: 1.5rem;
-                text-align: left;
-                transform: none;
+            .investment-page .site-name {
+                top: 96px;
+                width: 90%;
+                font-size: 1.25rem;
             }
 
             .investment-page .header-icon {
-                display: none;
+                display: block;
+                width: 80px;
+                height: 80px;
+                max-height: 80px;
             }
 
             .language-switcher {
-                top: 23px;
+                top: 28px;
                 right: calc(5vw + 112px);
             }
 
@@ -1328,7 +1349,7 @@
                 width: 100%;
                 box-sizing: border-box;
                 padding: 12px 5vw 18px;
-                border-top: 1px solid #d7d6ce;
+                border-top: 1px solid var(--solar-border);
                 background: var(--solar-cream);
                 transform: none;
                 z-index: 10;
@@ -1348,6 +1369,7 @@
                 width: 100%;
                 min-height: 48px;
                 padding: 0 16px;
+                border-radius: 10px;
                 font-size: 0.72rem;
             }
 
@@ -1420,7 +1442,7 @@
             }
 
             .solar-hero::after {
-                background: linear-gradient(0deg, rgba(15, 27, 23, 0.84) 2%, rgba(15, 27, 23, 0.12) 90%);
+                background: linear-gradient(0deg, rgba(4, 31, 55, 0.88) 2%, rgba(4, 31, 55, 0.14) 90%);
             }
 
             .solar-hero__image {
@@ -1554,27 +1576,153 @@
                 margin-top: -14px;
             }
         }
+        .contact-enquiry {
+            grid-column: 1 / -1;
+            padding-top: 48px;
+            border-top: 1px solid var(--solar-border);
+        }
+
+        .contact-enquiry__intro,
+        .contact-enquiry__note {
+            margin: 18px 0 24px;
+            max-width: 650px;
+            color: var(--solar-muted);
+            line-height: 1.65;
+        }
+
+        .contact-enquiry__form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .contact-enquiry__field {
+            display: grid;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .contact-enquiry__field--wide,
+        .contact-enquiry__footer {
+            grid-column: 1 / -1;
+        }
+
+        .contact-enquiry__field input,
+        .contact-enquiry__field textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid var(--solar-border);
+            border-radius: 6px;
+            background: white;
+            color: var(--solar-ink);
+            font: inherit;
+            font-weight: 400;
+        }
+
+        .contact-enquiry__field textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-enquiry__field input:focus-visible,
+        .contact-enquiry__field textarea:focus-visible {
+            outline: 2px solid var(--solar-teal);
+            outline-offset: 2px;
+        }
+
+        .contact-enquiry__submit {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .contact-enquiry__submit:hover,
+        .contact-enquiry__submit:focus-visible {
+            background: var(--solar-teal-dark);
+            color: white;
+        }
+
+        .contact-enquiry__submit:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .contact-enquiry__note {
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+        }
+
+        .contact-enquiry__note a { color: var(--solar-teal-dark); }
+        .contact-enquiry__feedback { margin-top: 12px; }
+        .contact-enquiry__feedback[data-state="error"] { color: #a32626; }
+        .contact-enquiry__feedback[data-state="success"] { color: var(--solar-teal-dark); }
+
+        @media (max-width: 600px) {
+            .contact-enquiry__form { grid-template-columns: 1fr; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: max(20px, env(safe-area-inset-right));
+            bottom: max(20px, env(safe-area-inset-bottom));
+            z-index: 1100;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            background: rgba(7, 52, 91, 0.28);
+            color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 3px 14px rgba(7, 52, 91, 0.15);
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .back-to-top:hover,
+        .back-to-top:focus-visible {
+            background: rgba(7, 52, 91, 0.65);
+            color: white;
+        }
+
+        .back-to-top:focus-visible {
+            outline: 3px solid var(--solar-sun);
+            outline-offset: 3px;
+        }
+
+        .back-to-top svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .back-to-top { transition: none; }
+        }
     </style>
 </head>
-<body class="investment-page">
+<body id="top" class="investment-page">
     <header>
-        <p class="site-name">SBS Solar</p>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
             <span data-i18n="menu">Menu</span><span aria-hidden="true">☰</span>
         </button>
-        <img src="images/sombunsap-logo-dark-gold-sbs-black.png" alt="Sombunsap Co., Ltd. logo" class="header-icon">
+        <img src="images/sbs-solar-logo-dark-navy-transparent-ready.png" alt="SBS Solar — gold sun, roof and solar panel" class="header-icon" width="1254" height="1254">
+        <p class="site-name">SBS Solar</p>
         <div class="language-switcher" aria-label="Choose language" data-i18n-aria-label="languageSwitcher">
-            <button class="language-switcher__button" type="button" data-language="en" aria-pressed="true">EN</button>
-            <button class="language-switcher__button" type="button" data-language="th" aria-pressed="false">ไทย</button>
+            <a class="language-switcher__button" href="index.html?lang=en" data-language="en">EN</a>
+            <a class="language-switcher__button" href="index.html?lang=th" data-language="th">ไทย</a>
         </div>
         <nav id="main-menu" class="header-menu" aria-label="Main navigation">
             <ul>
-                <li><a href="/" class="active" aria-current="page" data-i18n="navHome">Home</a></li>
+                <li><a href="#top" class="active" aria-current="page" data-i18n="navHome">Home</a></li>
                 <li><a href="#why-solar" data-i18n="navWhySolar">Why Solar?</a></li>
                 <li><a href="#approach" data-i18n="navApproach">Our approach</a></li>
                 <li><a href="#team" data-i18n="navTeam">Meet our team</a></li>
                 <li><a href="#expert-insight" data-i18n="navInsight">Expert insight</a></li>
-                <li><a href="/solar-system-demo/" data-i18n="navDemo">Solar System Demo</a></li>
+                <li><a id="nav-demo-link" href="solar-system-demo/index.html" data-i18n="navDemo">Solar System Demo</a></li>
             </ul>
         </nav>
     </header>
@@ -1721,9 +1869,31 @@
                     </div>
                 </div>
             </div>
+            <section id="contact" class="contact-enquiry" aria-labelledby="contact-enquiry-title">
+                <p class="eyebrow" data-i18n="contactEyebrow">Start a conversation</p>
+                <h2 id="contact-enquiry-title" data-i18n="enquiryTitle">Tell us about your home.</h2>
+                <p class="contact-enquiry__intro" data-i18n="enquiryIntro">Interested in solar or have a question? Fill in the form and our team will get back to you. Fields marked * are required.</p>
+                <form id="contact-enquiry-form" class="contact-enquiry__form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="b07e30a0-987b-4e4e-94c0-5dcc7c699c5c">
+                    <input type="hidden" name="subject" value="New SBS Solar website enquiry">
+                    <input type="hidden" name="from_name" value="SBS Solar website">
+                    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+                    <label class="contact-enquiry__field" for="contact-name"><span data-i18n="enquiryName">Your name *</span><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required></label>
+                    <label class="contact-enquiry__field" for="contact-email"><span data-i18n="enquiryEmail">Email address *</span><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                    <label class="contact-enquiry__field" for="contact-phone"><span data-i18n="enquiryPhone">Phone number (optional)</span><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+                    <label class="contact-enquiry__field" for="contact-location"><span data-i18n="enquiryLocation">Property area (optional)</span><input id="contact-location" name="location" type="text" autocomplete="address-level2" maxlength="200"></label>
+                    <label class="contact-enquiry__field contact-enquiry__field--wide" for="contact-message"><span data-i18n="enquiryMessage">Your message *</span><textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea></label>
+                    <div class="contact-enquiry__footer">
+                        <button class="button contact-enquiry__submit" type="submit" data-i18n="enquirySubmit">Send message</button>
+                        <p class="contact-enquiry__note"><span data-i18n="enquiryPrivacy">Your details are sent to SBS Solar so we can respond to your enquiry.</span> <span data-i18n="enquiryEmailAlternative">You can also email us at</span> <a href="mailto:sombunsap.official@gmail.com">sombunsap.official@gmail.com</a>.</p>
+                        <p id="contact-feedback" class="contact-enquiry__feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                    </div>
+                </form>
+            </section>
         </section>
 
-        <section id="contact" class="solar-contact" aria-labelledby="solar-contact-title">
+        <section id="contact-details" class="solar-contact" aria-labelledby="solar-contact-title">
             <div>
                 <p class="eyebrow" data-i18n="contactEyebrow">Start a conversation</p>
                 <h2 id="solar-contact-title" data-i18n="contactTitle">Ready to explore solar for your home?</h2>
@@ -1758,9 +1928,28 @@
     <footer>
         <p data-i18n="copyright">© 2026 Sombuns AB. All rights reserved.</p>
     </footer>
+    <a class="back-to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </a>
     <script>
         const thaiTranslations = {
             languageSwitcher: "เลือกภาษา",
+            backToTop: "กลับขึ้นด้านบน",
+            enquiryTitle: "บอกเราเกี่ยวกับบ้านของคุณ",
+            enquiryIntro: "สนใจโซลาร์เซลล์หรือมีคำถาม? กรอกแบบฟอร์มแล้วทีมงานของเราจะติดต่อกลับ ช่องที่มี * จำเป็นต้องกรอก",
+            enquiryName: "ชื่อของคุณ *",
+            enquiryEmail: "อีเมล *",
+            enquiryPhone: "หมายเลขโทรศัพท์ (ไม่บังคับ)",
+            enquiryLocation: "พื้นที่ของบ้าน (ไม่บังคับ)",
+            enquiryMessage: "ข้อความของคุณ *",
+            enquirySubmit: "ส่งข้อความ",
+            enquiryPrivacy: "ข้อมูลของคุณจะถูกส่งให้ SBS Solar เพื่อให้เราตอบกลับคำสอบถามได้",
+            enquiryEmailAlternative: "คุณสามารถส่งอีเมลถึงเราได้ที่",
+            enquirySending: "กำลังส่งข้อความ…",
+            enquirySuccess: "ขอบคุณ เราได้รับข้อความของคุณแล้ว และจะติดต่อกลับโดยเร็ว",
+            enquiryError: "ส่งข้อความไม่สำเร็จ โปรดลองอีกครั้ง หรือส่งอีเมลถึง sombunsap.official@gmail.com ข้อมูลที่กรอกยังอยู่ในแบบฟอร์ม",
             menu: "เมนู",
             navHome: "หน้าแรก",
             navWhySolar: "ทำไมต้องโซลาร์เซลล์?",
@@ -1895,9 +2084,13 @@
                 });
             }
 
-            document.querySelectorAll("[data-language]").forEach((button) => {
-                button.setAttribute("aria-pressed", String(button.dataset.language === language));
+            document.querySelectorAll("[data-language]").forEach((link) => {
+                if (link.dataset.language === language) link.setAttribute("aria-current", "page");
+                else link.removeAttribute("aria-current");
             });
+
+            const navDemoLink = document.getElementById("nav-demo-link");
+            if (navDemoLink) navDemoLink.href = isThai ? "solar-system-demo/index.html?lang=th" : "solar-system-demo/index.html";
 
             if (updateUrl) {
                 const url = new URL(window.location.href);
@@ -1906,34 +2099,11 @@
                 window.history.replaceState({}, "", url);
             }
 
-            try {
-                window.localStorage.setItem("sbs-language", language);
-            } catch (_) {
-                // Language selection still works if the browser blocks local storage.
-            }
         };
 
         const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-        let savedLanguage = "en";
-        try {
-            savedLanguage = window.localStorage.getItem("sbs-language") || "en";
-        } catch (_) {
-            // Use English when local storage is unavailable.
-        }
-        const currentLanguage = requestedLanguage === "th" || (!requestedLanguage && savedLanguage === "th") ? "th" : "en";
+        const currentLanguage = requestedLanguage === "th" ? "th" : "en";
         setLanguage(currentLanguage);
-
-        document.querySelectorAll("[data-language]").forEach((button) => {
-            button.addEventListener("click", () => {
-                if (button.dataset.language === document.documentElement.lang) return;
-                try {
-                    window.localStorage.setItem("sbs-language", button.dataset.language);
-                } catch (_) {
-                    // The URL still carries the selected language if storage is unavailable.
-                }
-                window.location.href = button.dataset.language === "th" ? "/?lang=th" : "/";
-            });
-        });
 
         const heroImage = document.querySelector(".solar-hero__image");
         const heroSlides = [
@@ -2085,7 +2255,8 @@
                 const profileText = isCustomHomeLoad ? "custom home load" : `${householdProfiles[activeProfile].name} profile`;
                 estimatorContact.href = `mailto:sombunsap.official@gmail.com?subject=${encodeURIComponent(`Solar system enquiry - ${count} ${count === 1 ? "panel" : "panels"}`)}&body=${encodeURIComponent(`Hello SBS Solar,\n\nI explored the ${profileText}: ${count} of your 640 W panels (${systemKwp.toFixed(1)} kWp), ${selectedSunHours.toFixed(1)} average sun hours, ${selectedDailyUse} kWh daily household use and ${batteryLabel.toLowerCase()}. I would like to discuss my property.\n\nThank you.`)}`;
                 const demoParameters = new URLSearchParams({ panels: String(count), battery: String(selectedBatterySize), dailyUse: String(selectedDailyUse), profile: isCustomHomeLoad ? "custom" : activeProfile, season: activeSeason || "custom", sunHours: String(selectedSunHours) });
-                simulatorLink.href = `/solar-system-demo/?${demoParameters.toString()}`;
+                if (document.documentElement.lang === "th") demoParameters.set("lang", "th");
+                simulatorLink.href = `solar-system-demo/index.html?${demoParameters.toString()}`;
 
             };
 
@@ -2137,5 +2308,6 @@
             useSeason("showers");
         }
     </script>
+    <script src="contact-form.js"></script>
 </body>
 </html>
