@@ -1171,50 +1171,73 @@
             font-size: 1.1rem;
         }
 
-        .engineer-interview {
-            display: grid;
+        .customer-stories {
             grid-column: 1 / -1;
-            grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-            gap: clamp(34px, 7vw, 100px);
-            align-items: center;
             margin-top: 10px;
             padding-top: clamp(54px, 8vw, 96px);
             border-top: 1px solid var(--solar-border);
         }
 
-        .engineer-interview__copy p:not(.eyebrow) {
-            margin: 20px 0 0;
+        .customer-stories__intro {
+            max-width: 700px;
+            margin: 20px 0 34px;
             color: var(--solar-muted);
             font-size: 1.08rem;
             line-height: 1.75;
         }
 
-        .engineer-interview__video {
+        .customer-stories__grid {
             display: grid;
-            width: min(100%, 480px);
-            min-height: 720px;
-            justify-self: end;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .customer-story {
+            min-width: 0;
+            background: var(--solar-cream);
+        }
+
+        .customer-story__media {
+            position: relative;
+            background: var(--solar-ink);
+        }
+
+        .customer-story video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: var(--solar-ink);
+            object-fit: contain;
+        }
+
+        .customer-story__play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: grid;
             place-items: center;
-            padding: 40px;
-            background-color: var(--solar-ink);
-            background-image: linear-gradient(rgba(31, 45, 42, 0.46), rgba(31, 45, 42, 0.66)), url("images/profile2.JPG");
-            background-position: center, center 35%;
-            background-size: cover, cover;
-            background-repeat: no-repeat;
+            width: 64px;
+            height: 64px;
+            padding: 0 0 0 4px;
+            border: 2px solid white;
+            border-radius: 50%;
             color: white;
-            text-align: center;
+            background: rgba(11, 44, 93, 0.88);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+            font-size: 1.3rem;
+            cursor: pointer;
         }
 
-        .engineer-interview__video .play-mark {
-            margin-bottom: 18px;
-        }
+        .customer-story__play:hover,
+        .customer-story__play:focus-visible { background: #164c7c; }
+        .customer-story__play[hidden] { display: none; }
 
-        .engineer-interview__video p {
+        .customer-story h3 {
             margin: 0;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
+            padding: 18px 20px 22px;
+            font-size: 1rem;
+            line-height: 1.4;
         }
 
         .video-placeholder {
@@ -1452,7 +1475,6 @@
             .solar-introduction,
             .solar-estimator,
             .engineer-section,
-            .engineer-interview,
             .solar-contact {
                 grid-template-columns: 1fr;
             }
@@ -1561,11 +1583,9 @@
                 min-height: 280px;
             }
 
-            .engineer-interview__video {
-                width: 100%;
-                min-height: 0;
-                justify-self: stretch;
-                aspect-ratio: 3 / 4;
+            .customer-stories__grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
             }
 
             .solar-contact .button {
@@ -1658,6 +1678,11 @@
         .contact-enquiry__feedback[data-state="error"] { color: #a32626; }
         .contact-enquiry__feedback[data-state="success"] { color: var(--solar-teal-dark); }
 
+        @media (max-width: 480px) {
+            .customer-stories__grid { grid-template-columns: 1fr; }
+            .customer-story { max-width: 380px; width: 100%; margin: 0 auto; }
+        }
+
         @media (max-width: 600px) {
             .contact-enquiry__form { grid-template-columns: 1fr; }
         }
@@ -1721,7 +1746,7 @@
                 <li><a href="#why-solar" data-i18n="navWhySolar">Why Solar?</a></li>
                 <li><a href="#approach" data-i18n="navApproach">Our approach</a></li>
                 <li><a href="#team" data-i18n="navTeam">Meet our team</a></li>
-                <li><a href="#expert-insight" data-i18n="navInsight">Expert insight</a></li>
+                <li><a href="#expert-insight" data-i18n="navInsight">Customer stories</a></li>
                 <li><a id="nav-demo-link" href="solar-system-demo/index.html" data-i18n="navDemo">Solar System Demo</a></li>
             </ul>
         </nav>
@@ -1856,19 +1881,49 @@
                 <span class="language-badge"><span aria-hidden="true">🇫🇷</span> <span data-i18n="french">French</span></span>
                 <span class="language-badge"><span aria-hidden="true">🇸🇪</span> <span data-i18n="swedish">Swedish</span></span>
             </div>
-            <div id="expert-insight" class="engineer-interview">
-                <div class="engineer-interview__copy">
-                    <p class="eyebrow" data-i18n="insightEyebrow">Expert insight</p>
-                    <h2 data-i18n="insightTitle">A conversation with our CEO.</h2>
-                    <p data-i18n="insightCopy">Coming soon: practical advice on choosing a solar system, planning an installation and getting the most from your energy.</p>
+            <section id="expert-insight" class="customer-stories" aria-labelledby="customer-stories-title">
+                <p class="eyebrow" data-i18n="storiesEyebrow">Customer stories</p>
+                <h2 id="customer-stories-title" data-i18n="storiesTitle">Hear from our customers.</h2>
+                <p class="customer-stories__intro" data-i18n="storiesCopy">Discover why our customers chose solar and hear about their experience with SBS Solar.</p>
+                <div class="customer-stories__grid">
+                    <article class="customer-story">
+                        <div class="customer-story__media">
+                            <video controls preload="none" playsinline poster="images/customer-stories/why-solar-29s.jpg" aria-labelledby="story-why-solar">
+                            <source src="Why%20did%20you%20decide%20to%20install%20solar%20(kopia).mp4" type="video/mp4">
+                            </video>
+                            <button class="customer-story__play" type="button" aria-label="Play customer interview" data-i18n-aria-label="playInterview" hidden>▶</button>
+                        </div>
+                        <h3 id="story-why-solar" data-i18n="storyWhySolar">Why did you decide to install solar?</h3>
+                    </article>
+                    <article class="customer-story">
+                        <div class="customer-story__media">
+                            <video controls preload="none" playsinline poster="images/customer-stories/why-sbs.jpg" aria-labelledby="story-why-us">
+                            <source src="customer-why-sbs-web.mp4" type="video/mp4">
+                            </video>
+                            <button class="customer-story__play" type="button" aria-label="Play customer interview" data-i18n-aria-label="playInterview" hidden>▶</button>
+                        </div>
+                        <h3 id="story-why-us" data-i18n="storyWhyUs">Why did you choose SBS Solar?</h3>
+                    </article>
+                    <article class="customer-story">
+                        <div class="customer-story__media">
+                            <video controls preload="none" playsinline poster="images/customer-stories/installation.jpg" aria-labelledby="story-installation">
+                            <source src="How%20was%20the%20experiance%20with%20the%20installation%20(kopia).mp4" type="video/mp4">
+                            </video>
+                            <button class="customer-story__play" type="button" aria-label="Play customer interview" data-i18n-aria-label="playInterview" hidden>▶</button>
+                        </div>
+                        <h3 id="story-installation" data-i18n="storyInstallation">How was your installation experience?</h3>
+                    </article>
+                    <article class="customer-story">
+                        <div class="customer-story__media">
+                            <video controls preload="none" playsinline poster="images/customer-stories/experience.jpg" aria-labelledby="story-using-solar">
+                            <source src="How%20did%20you%20fell%20after%20using%20solar%20(kopia).mp4" type="video/mp4">
+                            </video>
+                            <button class="customer-story__play" type="button" aria-label="Play customer interview" data-i18n-aria-label="playInterview" hidden>▶</button>
+                        </div>
+                        <h3 id="story-using-solar" data-i18n="storyUsingSolar">How do you feel after using solar?</h3>
+                    </article>
                 </div>
-                <div class="engineer-interview__video" role="img" aria-label="Space reserved for an interview video with the Chief Engineer" data-i18n-aria-label="interviewAria">
-                    <div>
-                        <span class="play-mark" aria-hidden="true">▶</span>
-                        <p data-i18n="interviewComingSoon">CEO interview — coming soon</p>
-                    </div>
-                </div>
-            </div>
+            </section>
             <section id="contact" class="contact-enquiry" aria-labelledby="contact-enquiry-title">
                 <p class="eyebrow" data-i18n="contactEyebrow">Start a conversation</p>
                 <h2 id="contact-enquiry-title" data-i18n="enquiryTitle">Tell us about your home.</h2>
@@ -1955,7 +2010,7 @@
             navWhySolar: "ทำไมต้องโซลาร์เซลล์?",
             navApproach: "ขั้นตอนการทำงาน",
             navTeam: "ทีมของเรา",
-            navInsight: "ความรู้จากผู้เชี่ยวชาญ",
+            navInsight: "เรื่องราวจากลูกค้า",
             navDemo: "ทดลองระบบโซลาร์",
             topContact: "กำลังคิดติดโซลาร์เซลล์ให้บ้านของคุณอยู่ใช่ไหม? ติดต่อเราได้เลย",
             facebookVisit: "เยี่ยมชม SBS Solar บน Facebook",
@@ -2011,11 +2066,14 @@
             english: "อังกฤษ",
             french: "ฝรั่งเศส",
             swedish: "สวีเดน",
-            insightEyebrow: "ความรู้จากผู้เชี่ยวชาญ",
-            insightTitle: "พูดคุยกับ CEO ของเรา",
-            insightCopy: "เร็ว ๆ นี้: คำแนะนำที่นำไปใช้ได้จริงสำหรับการเลือกระบบโซลาร์เซลล์ การวางแผนติดตั้ง และการใช้พลังงานของคุณให้คุ้มค่าที่สุด",
-            interviewAria: "พื้นที่สำหรับวิดีโอสัมภาษณ์หัวหน้าวิศวกร",
-            interviewComingSoon: "บทสัมภาษณ์ CEO — เร็ว ๆ นี้",
+            playInterview: "เล่นวิดีโอสัมภาษณ์ลูกค้า",
+            storiesEyebrow: "เรื่องราวจากลูกค้า",
+            storiesTitle: "ฟังเรื่องราวจากลูกค้าของเรา",
+            storiesCopy: "ฟังเหตุผลที่ลูกค้าของเราเลือกใช้พลังงานแสงอาทิตย์และประสบการณ์กับ SBS Solar",
+            storyWhySolar: "ทำไมคุณจึงตัดสินใจติดตั้งโซลาร์เซลล์?",
+            storyWhyUs: "ทำไมคุณจึงเลือก SBS Solar?",
+            storyInstallation: "ประสบการณ์การติดตั้งของคุณเป็นอย่างไร?",
+            storyUsingSolar: "คุณรู้สึกอย่างไรหลังจากใช้พลังงานแสงอาทิตย์?",
             contactEyebrow: "เริ่มต้นการพูดคุย",
             contactTitle: "พร้อมค้นหาโซลูชันโซลาร์เซลล์สำหรับบ้านของคุณแล้วหรือยัง?",
             contactCopy: "ติดต่อเราเพื่อพูดคุยเกี่ยวกับบ้านของคุณ และความเป็นไปได้ของโซลูชันพลังงานแสงอาทิตย์ที่ออกแบบให้เหมาะกับคุณ",
@@ -2307,6 +2365,18 @@
             seasonButtons.forEach((button) => button.addEventListener("click", () => useSeason(button.dataset.season)));
             useSeason("showers");
         }
+    </script>
+    <script>
+        document.querySelectorAll('.customer-story__media').forEach((media) => {
+            const video = media.querySelector('video');
+            const button = media.querySelector('.customer-story__play');
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                video.play().catch(() => {});
+            });
+            video.addEventListener('play', () => { button.hidden = true; });
+            video.addEventListener('pause', () => { button.hidden = false; });
+        });
     </script>
     <script src="contact-form.js"></script>
 </body>
