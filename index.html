@@ -1334,6 +1334,11 @@
             color: rgba(255, 255, 255, 0.68);
         }
 
+        @media (min-width: 761px) and (max-width: 1050px) {
+            .investment-page .header-menu ul { gap: 0; }
+            .investment-page .header-menu ul li a { padding: 0 7px; white-space: nowrap; font-size: 0.64rem; }
+        }
+
         @media (max-width: 760px) {
             .investment-page header {
                 min-height: 140px;
@@ -1748,6 +1753,7 @@
                 <li><a href="#team" data-i18n="navTeam">Meet our team</a></li>
                 <li><a href="#expert-insight" data-i18n="navInsight">Customer stories</a></li>
                 <li><a id="nav-demo-link" href="solar-system-demo/index.html" data-i18n="navDemo">Solar System Demo</a></li>
+                <li><a id="nav-faq-link" href="faq.html" data-i18n="navFaq">FAQ</a></li>
             </ul>
         </nav>
     </header>
@@ -2012,6 +2018,7 @@
             navTeam: "ทีมของเรา",
             navInsight: "เรื่องราวจากลูกค้า",
             navDemo: "ทดลองระบบโซลาร์",
+            navFaq: "FAQ (ภาษาอังกฤษ)",
             topContact: "กำลังคิดติดโซลาร์เซลล์ให้บ้านของคุณอยู่ใช่ไหม? ติดต่อเราได้เลย",
             facebookVisit: "เยี่ยมชม SBS Solar บน Facebook",
             contactUs: "ติดต่อเรา",
@@ -2149,6 +2156,8 @@
 
             const navDemoLink = document.getElementById("nav-demo-link");
             if (navDemoLink) navDemoLink.href = isThai ? "solar-system-demo/index.html?lang=th" : "solar-system-demo/index.html";
+            const navFaqLink = document.getElementById("nav-faq-link");
+            if (navFaqLink) navFaqLink.href = isThai ? "faq.html?lang=th" : "faq.html";
 
             if (updateUrl) {
                 const url = new URL(window.location.href);
